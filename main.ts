@@ -122,6 +122,12 @@ function main(): void {
     console.error("verifyGate: entry.txt on disk differs from ENTRY");
     process.exit(1);
   }
+  // The line is printable ASCII, so its byte size must equal its
+  // character count — any mismatch means the write mangled it.
+  if (Buffer.byteLength(written, "utf8") !== [...ENTRY].length) {
+    console.error("verifyGate: entry.txt byte size differs from ENTRY length");
+    process.exit(1);
+  }
   const diskProblems = verifyGate(written);
   if (diskProblems.length > 0) {
     for (const p of diskProblems) console.error(`verifyGate (disk): ${p}`);
